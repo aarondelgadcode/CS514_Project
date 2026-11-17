@@ -54,25 +54,30 @@ def get_recipes():
         connection = get_db_connection()
         cursor = connection.cursor(dictionary=True)
 
-        # Get optional search query parameter from url (ex. /api/recipes?search=chicken)
+        # Get optional search query parameters from url (ex. /api/recipes?search=chicken)
         search_query = request.args.get("search", "").strip()
-        tag_query = request.args.get("tags", "").strip() or request.args.get("tag", "").strip()
+        # Search keywords are split by "+" inside url (/api/recipes?search=<search1>+<search2>+...)
+        search_keywords = [kw.strip() for kw in search_query.split()]
+
+        # Get optional tag query parameters for filtering from url (ex. /api/recipes?tags=vegetarian)
+        tag_query = request.args.get("tags", "").strip()
+        # Tags are split by "+" inside url (/api/recipes?tags=<tag1>+<tag2>+...)
+        tag_keywords = [kw.strip() for kw in tag_query.split()]
 
         # Build dynamic SQL query
         sql_query = "SELECT * FROM recipes WHERE 1=1"
         params = []
 
-        if search_query:
-            sql_query += " AND (name LIKE %s OR ingredients LIKE %s OR tags LIKE %s OR search_terms LIKE %s)"
-            search_pattern = f"%{search_query}%"
-            params.append(search_pattern)
+        for kw in search_keywords:
+            sql_query += " AND (name LIKE %s OR ingredients LIKE %s OR search_terms LIKE %s)"
+            search_pattern = f"%{kw}%"
             params.append(search_pattern)
             params.append(search_pattern)
             params.append(search_pattern)
 
-        if tag_query:
+        for kw in tag_keywords:
             sql_query += " AND tags LIKE %s"
-            tag_pattern = f"%{tag_query}%"
+            tag_pattern = f"%{kw}%"
             params.append(tag_pattern)
 
         sql_query += " LIMIT 50"

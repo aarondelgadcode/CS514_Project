@@ -55,5 +55,7 @@ python app.py
 
 Once server is running on http://localhost:5000, test these URLs in browser:
 - **Get All Recipes (Limit of 50):** `GET http://localhost:5000/api/recipes`
-- **Search Recipes by Keyword:** `GET http://localhost:5000/api/recipes?search=<keyword>`
+- **Search Recipes by Keywords:** `GET http://localhost:5000/api/recipes?search=<keyword1>+<keyword2>+...`
+- **Filter Recipes by Tags:** `GET http://localhost:5000/api/recipes?tags=<tag1>+<tag2>+...`
+- **Search and Filter Recipes:** `GET http://localhost:5000/api/recipes?search=<keyword1>+...&tags=<tag1>+...`
 - **Get Recipe Information by ID:** `GET http://localhost:5000/api/recipes/<id>`
