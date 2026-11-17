@@ -1,8 +1,12 @@
-export async function fetchRecipes(searchTerm) {
+export async function fetchRecipes(searchTerm, filters) {
 	const params = new URLSearchParams();
 
 	if (searchTerm) {
 		params.set("search", searchTerm);
+	}
+
+	if (filters) {
+		params.set("tag", filters);
 	}
 
 	const response = await fetch(
