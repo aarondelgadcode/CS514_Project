@@ -6,16 +6,18 @@ import { fetchRecipes } from "../api/recipes";
 import NavBar from "../components/NavBar";
 import RecipeCard from "../components/RecipeCard";
 import SearchBar from "../components/SearchBar";
+import TagFilters from "../components/TagFilters";
 
 export default function HomePage() {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [searchTerm, setSearchTerm] = useState("");
+	const [filters, setFilters] = useState("");
 
 	const pageSize = 6; //each page display up to six recipes
 
 	const { data: recipes, isLoading, isError } = useQuery({
-		queryKey: ["recipes", searchTerm],
-		queryFn: () => fetchRecipes(searchTerm),
+		queryKey: ["recipes", searchTerm, filters],
+		queryFn: () => fetchRecipes(searchTerm, filters),
 	});
 
 	const handleSearch = (value) => {
@@ -25,10 +27,15 @@ export default function HomePage() {
 		setSearchTerm(value);
 	};
 
+	const handleFilterChange = (value) => {
+		setFilters(value || "");
+		setCurrentPage(1);
+	};
+
 	return (
-		
+
 		<div className="home-page">
-			<NavBar/>
+			<NavBar />
 			<div className="home-header">
 				<h1>Recipes</h1>
 				<SearchBar onSearch={handleSearch} />
@@ -38,20 +45,31 @@ export default function HomePage() {
 
 			{isLoading ? (<p>Loading recipes...</p>) : (
 				<>
-					<div className="recipe-grid">
-						{recipes.slice(
-							(currentPage - 1) * pageSize, currentPage * pageSize
-						).map(recipe => (
-							<RecipeCard key={recipe.id} recipe={recipe} />
-						))}
+					<div className="home-body">
+						<div className="filter">
+							<TagFilters
+								filters={filters}
+								onFilterChange={handleFilterChange}
+							/>
+						</div>
+						<div>
+							<div className="recipe-grid">
+								{recipes.slice(
+									(currentPage - 1) * pageSize, currentPage * pageSize
+								).map(recipe => (
+									<RecipeCard key={recipe.id} recipe={recipe} />
+								))}
+							</div>
+
+							<Pagination
+								current={currentPage}
+								total={recipes.length}
+								pageSize={pageSize}
+								onChange={(page) => setCurrentPage(page)}
+							/>
+						</div>
 					</div>
 
-					<Pagination
-						current={currentPage}
-						total={recipes.length}
-						pageSize={pageSize}
-						onChange={(page) => setCurrentPage(page)}
-					/>
 				</>
 			)}
 		</div>
