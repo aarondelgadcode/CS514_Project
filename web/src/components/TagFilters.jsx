@@ -6,8 +6,8 @@ export default function TagFilters({ filters, onFilterChange }) {
 			<Select
 				placeholder="Meal Type"
 				allowClear
-				value={["breakfast", "lunch", "dinner", "desserts"].includes(filters) ? filters : undefined}
-				onChange={onFilterChange}
+				value={filters.mealType || undefined}
+				onChange={(value) => onFilterChange("mealType", value)}
 				options={[
 					{ value: "breakfast", label: "Breakfast" },
 					{ value: "lunch", label: "Lunch" },
@@ -19,8 +19,8 @@ export default function TagFilters({ filters, onFilterChange }) {
 			<Select
 				placeholder="Preparation Time"
 				allowClear
-				value={["15-minutes-or-less", "30-minutes-or-less", "60-minutes-or-less"].includes(filters) ? filters : undefined}
-				onChange={onFilterChange}
+				value={filters.prepTime || undefined}
+				onChange={(value) => onFilterChange("prepTime", value)}
 				options={[
 					{ value: "15-minutes-or-less", label: "Under 15 minutes" },
 					{ value: "30-minutes-or-less", label: "Under 30 minutes" },
@@ -31,8 +31,8 @@ export default function TagFilters({ filters, onFilterChange }) {
 			<Select
 				placeholder="Dietary Preference"
 				allowClear
-				value={["vegetarian", "healthy", "low-carb", "low-sodium", "low-cholesterol", "low-calorie"].includes(filters) ? filters : undefined}
-				onChange={onFilterChange}
+				value={filters.dietary || undefined}
+				onChange={(value) => onFilterChange("dietary", value)}
 				options={[
 					{ value: "vegetarian", label: "Vegetarian" },
 					{ value: "healthy", label: "Healthy" },

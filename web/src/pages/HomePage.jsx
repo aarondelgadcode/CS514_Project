@@ -11,7 +11,11 @@ import TagFilters from "../components/TagFilters";
 export default function HomePage() {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [searchTerm, setSearchTerm] = useState("");
-	const [filters, setFilters] = useState("");
+	const [filters, setFilters] = useState({
+		mealType: "",
+		prepTime: "",
+		dietary: "",
+	});
 
 	const pageSize = 6; //each page display up to six recipes
 
@@ -21,14 +25,17 @@ export default function HomePage() {
 	});
 
 	const handleSearch = (value) => {
-		if (!value.trim()) return;
+		// if (!value.trim()) return;
 
 		setCurrentPage(1);
 		setSearchTerm(value);
 	};
 
-	const handleFilterChange = (value) => {
-		setFilters(value || "");
+	const handleFilterChange = (name, value) => {
+		setFilters((prev) => ({
+			...prev,
+			[name]: value || "",
+		}));
 		setCurrentPage(1);
 	};
 
