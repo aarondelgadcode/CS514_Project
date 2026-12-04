@@ -37,13 +37,13 @@ pip install flask flask-cors mysql-connector-python python-dotenv
 
 Create file named `.env` inside `backend/` folder with the following:
 ```
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_mysql_password_here
+DB_HOST=gateway01.us-west-2.prod.aws.tidbcloud.com
+DB_USER=jnjygAsoHfCp2PF.root
+DB_PASSWORD=tidb_password
 DB_NAME=recipe_finder
-DB_PORT=3306
+DB_PORT=4000
 ```
-Replace `your_mysql_password_here` with your local MySQL password
+Replace `tidb_password` with actual TiDB password.
 
 ### 5. Start Backend Server
 
