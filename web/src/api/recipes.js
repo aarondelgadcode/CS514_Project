@@ -6,11 +6,17 @@ export async function fetchRecipes(searchTerm, filters) {
 	}
 
 	if (filters) {
-		params.set("tag", filters);
+		const tags = Object.values(filters).filter(Boolean).join("+");
+		if (tags.length > 0) {
+			params.set("tags", tags);
+		}
 	}
 
+	const query = params.toString().replace(/%2B/g, "+");
+	console.log(query);
+
 	const response = await fetch(
-		`http://127.0.0.1:5000/api/recipes?${params.toString()}`
+		`http://127.0.0.1:5000/api/recipes?${query}`
 	);
 
 	if (!response.ok) {
