@@ -1,3 +1,7 @@
+const API_BASE_URL = import.meta.env.DEV
+	? "http://127.0.0.1:5000"
+	: "https://spatula-146j.onrender.com";
+
 export async function fetchRecipes(searchTerm, filters) {
 	const params = new URLSearchParams();
 
@@ -16,7 +20,7 @@ export async function fetchRecipes(searchTerm, filters) {
 	console.log(query);
 
 	const response = await fetch(
-		`http://127.0.0.1:5000/api/recipes?${query}`
+		`${API_BASE_URL}/api/recipes?${query}`
 	);
 
 	if (!response.ok) {
@@ -28,7 +32,7 @@ export async function fetchRecipes(searchTerm, filters) {
 
 export async function fetchRecipeById(id) {
 	const response = await fetch(
-		`http://127.0.0.1:5000/api/recipes/${id}`
+		`${API_BASE_URL}/api/recipes/${id}`
 	);
 
 	if (!response.ok) {
